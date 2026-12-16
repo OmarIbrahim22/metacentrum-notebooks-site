@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e-INFRA CZ Notebooks setup · MetaCentrum Notebooks</title>
+<meta name="description" content="Run Python, R and MATLAB notebooks with JupyterLab. Setup options for e-INFRA CZ Notebooks.">
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--fg:#1d1d1f;--fg2:#3c4043;--muted:#5f6368;--faint:#80868b;
+--panel:#fff;--line:#e3e5e8;--line2:#d5d8dc;--hover:#f4f6f8;--accent:#0b57d0;--accent-hover:#0a4cb5;--on-accent:#fff;
+--band:#eaf1fb;--band-line:#d3e0f3;--kicker:#3c64a8;--pill:#f1f3f4;--tip:#202124;--tip-fg:#f1f3f4;
+--shadow:0 1px 3px rgba(0,0,0,.05);--shadow-hi:0 6px 18px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151618;--fg:#e8eaed;
+--fg2:#c4c7cc;--muted:#9aa0a6;--faint:#80868b;--panel:#1e1f22;--line:#2e3034;--line2:#3c3f44;--hover:#26282c;
+--accent:#8ab4f8;--accent-hover:#aecbfa;--on-accent:#0b1d3a;--band:#18223a;--band-line:#26365a;--kicker:#8ab4f8;
+--pill:#2a2c30;--tip:#e8eaed;--tip-fg:#202124;--shadow:0 1px 3px rgba(0,0,0,.4);--shadow-hi:0 6px 18px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.sc-i{fill:currentColor;flex:none}
+.sc-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* header */
+.sc-head{background:var(--panel);border-bottom:1px solid var(--line)}
+.sc-head .sc-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;
+padding-top:8px;padding-bottom:8px}
+.sc-brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:650;font-size:16px}
+.sc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:8px;
+border:1px solid var(--line2);background:var(--panel);color:var(--fg);text-decoration:none;font-size:14px;
+font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.sc-btn:hover{background:var(--hover)}
+.sc-btn:focus-visible,.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sc-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sc-btn.primary:hover{background:var(--accent-hover)}
+.sc-tip{position:relative;display:inline-flex}
+.sc-tipbox{position:absolute;top:calc(100% + 8px);right:0;z-index:20;width:max-content;max-width:min(320px,86vw);
+background:var(--tip);color:var(--tip-fg);font-size:13px;line-height:1.5;padding:9px 12px;border-radius:8px;
+box-shadow:var(--shadow-hi);opacity:0;visibility:hidden;transform:translateY(-3px);
+transition:opacity .14s,transform .14s,visibility .14s;pointer-events:none}
+.sc-tip:hover .sc-tipbox,.sc-tip:focus-within .sc-tipbox{opacity:1;visibility:visible;transform:none}
+/* intro band */
+.sc-intro{background:var(--band);border-bottom:1px solid var(--band-line)}
+.sc-intro .sc-wrap{padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;
+gap:16px 40px;align-items:center}
+.sc-kicker{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--kicker);margin:0 0 4px}
+.sc-intro h1{margin:0;font-size:28px;line-height:1.25}
+.sc-lead{margin:8px 0 0;color:var(--fg2);font-size:16px;max-width:46rem}
+.sc-notice{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--band-line);
+border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--fg2);max-width:24rem}
+.sc-notice .sc-i{color:var(--accent);margin-top:2px}
+.sc-notice strong{color:var(--fg)}
+/* notebook cards */
+main.sc-wrap{padding-top:28px;padding-bottom:40px}
+.sc-h2{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));
+list-style:none;margin:0;padding:0}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
+display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card.ready:hover{border-color:var(--accent);box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.card-tab{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);
+font:12.5px/1.3 menlo,consolas,"DejaVu Sans Mono",monospace;color:var(--muted);min-width:0}
+.card-tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16.5px;line-height:1.35}
+.card-link{color:var(--fg);text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;
+font-size:13px}
+.svc{color:var(--faint);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open{color:var(--accent);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.open .sc-i{transition:transform .15s}
+.card.ready:hover .open .sc-i{transform:translateX(3px)}
+/* how outputs were produced */
+.how{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;
+box-shadow:var(--shadow)}
+.how h2{margin:0 0 4px;font-size:17px}
+.how > p{margin:0;color:var(--muted);font-size:14px}
+.how dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.how dl div{border-left:3px solid var(--band-line);padding:2px 0 2px 12px}
+.how dt{font-weight:600;font-size:14px}
+.how dd{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:13px;padding-bottom:32px}
+.card .sc-kicker{font-size:11.5px;margin:0}
+@media (max-width:860px){
+ .sc-wrap{padding:0 16px}
+ .sc-intro .sc-wrap{grid-template-columns:1fr;padding-top:20px;padding-bottom:20px}
+ .sc-intro h1{font-size:24px}
+ .sc-notice{max-width:none}
+ .sc-btn{height:34px;padding:0 10px}
+ .sc-btn .lbl{display:none}
+ main.sc-wrap{padding-top:20px}
+}
+
+:root{--warn-bg:#fef7e0;--warn-line:#f6dd9a;--warn-fg:#5c4400;--warn-icon:#b06000}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--warn-bg:#2e2508;--warn-line:#5a4610;
+--warn-fg:#fde7a6;--warn-icon:#fdd663}}
+
+.tut{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:16px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.toc a{display:flex;gap:10px;padding:7px 12px;border-radius:8px;color:var(--fg2);text-decoration:none;font-size:14px}
+.toc a:hover{background:var(--hover);color:var(--fg)}
+.toc .n{color:var(--faint);font-variant-numeric:tabular-nums}
+.toc .alt{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;flex-direction:column;gap:16px;min-width:0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px;
+scroll-margin-top:16px}
+.step h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:18px}
+.badge-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+background:var(--band);color:var(--kicker);font-size:14px;font-weight:700;flex:none}
+.step p,.step li{color:var(--fg2)}
+.step p{margin:8px 0}
+.step ol,.step ul{margin:8px 0;padding-left:22px}
+.step li{margin:4px 0}
+.step code{font:13px menlo,consolas,"DejaVu Sans Mono",monospace;background:var(--pill);padding:1px 5px;border-radius:4px}
+.cmd{position:relative;margin:10px 0}
+.cmd pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 70px 12px 14px;
+overflow-x:auto;font:13px/1.6 menlo,consolas,"DejaVu Sans Mono",monospace;color:var(--fg)}
+.copy{position:absolute;top:7px;right:7px;height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);
+background:var(--panel);color:var(--fg2);font:12px system-ui,sans-serif;cursor:pointer}
+.copy:hover{background:var(--hover)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.tbl th,.tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600;font-size:12.5px}
+.tbl td{color:var(--fg2)}
+.tbl-wrap{overflow-x:auto}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--band);border:1px solid var(--band-line);
+border-radius:8px;padding:10px 12px;font-size:14px;color:var(--fg2);margin:12px 0 4px}
+.note .sc-i{color:var(--accent);margin-top:2px}
+.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-fg)}
+.warn .sc-i{color:var(--warn-icon)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0 4px}
+.spec div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;
+flex-direction:column;gap:2px}
+.spec span{font-size:12px;color:var(--muted)}
+.spec strong{font-size:15px;color:var(--fg)}
+.more{margin-top:14px;border:1px solid var(--line);border-radius:8px}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--accent);list-style:none;display:flex;
+align-items:center;gap:8px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;
+border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.more[open] summary::before{transform:rotate(45deg)}
+.more summary:hover{background:var(--hover)}
+.more-body{padding:4px 16px 14px;border-top:1px solid var(--line)}
+.more h3{font-size:15px;margin:16px 0 6px}
+.more .opt{border-left:3px solid var(--band-line);padding:2px 0 2px 12px;margin:12px 0}
+.more .opt p{margin:4px 0}
+.step.alt h2 .badge-n{background:var(--pill);color:var(--muted)}
+.sc-btn .warn-dot{color:var(--warn-icon)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;margin-bottom:24px}
+.routes a{display:grid;gap:5px;padding:15px 16px;text-decoration:none;background:var(--panel);border-radius:10px;
+border:1px solid var(--line2);font-weight:600;color:var(--fg);box-shadow:var(--shadow)}
+.routes .route-name{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.routes .sc-i{color:var(--accent)}
+.routes small{font-weight:400;color:var(--muted);font-size:13px}
+.routes a:hover,.routes a[aria-current]{background:var(--band);border-color:var(--accent);color:var(--accent)}
+.routes a[aria-current]{box-shadow:inset 0 0 0 1px var(--accent)}
+.variants{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 24px}
+.tbl tr.selected,.tbl:not(:has(.selected)) tr:target{background:var(--band);outline:2px solid var(--accent);outline-offset:-2px}
+.tbl tr{scroll-margin:100px}
+.tbl th[scope=row]{font-size:14px;color:var(--fg)}
+.tbl td:nth-child(2){font-weight:600}
+.shortcut{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:14px 16px;
+background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:20px}
+.shortcut label{font-weight:600}
+.shortcut select{max-width:100%;padding:8px 10px;background:var(--bg);color:var(--fg);font:inherit;
+border:1px solid var(--line2);border-radius:7px}
+.shortcut p{margin:0;flex:1 1 270px;color:var(--fg2);font-size:14px}
+.shortcut[hidden]{display:none}
+.step:target{border-color:var(--accent)}
+.step a:focus-visible,.toc a:focus-visible,.routes a:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.step{min-width:0;overflow-wrap:anywhere}
+.step h3{margin:18px 0 6px;font-size:16px}
+.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:860px){.tut{grid-template-columns:minmax(0,1fr);gap:12px}.step{padding:16px}
+.toc{position:static}.toc ol{flex-direction:row;flex-wrap:wrap}.toc a{padding:4px}.toc .alt{display:none}
+.tbl th,.tbl td{padding:7px 5px}.tbl{font-size:13px}}
+@media (max-width:580px){
+.tbl thead{position:absolute;clip-path:inset(100%)}
+.tbl,.tbl tbody,.tbl tr{display:block}
+.tbl tr{padding:12px 6px;border-bottom:1px solid var(--line)}
+.tbl td,.tbl th{display:block;padding:2px 6px;border:0}
+.tbl td:nth-child(2){color:var(--accent)}
+.tbl td:last-child:before{content:"Access: ";font-weight:600}
+.routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.routes a{padding:10px;overflow-wrap:anywhere;font-size:14px}.routes small{font-size:12px}
+.routes .sc-i{display:none}.variants .sc-btn{padding:0 9px;font-size:13px}}
+</style></head>
+<body>
+<header class="sc-head"><div class="sc-wrap">
+<a class="sc-brand" href="index.html"><svg class="sc-i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>MetaCentrum Notebooks</a>
+<div class="sc-actions"><a class="sc-btn" href="https://github.com/OmarIbrahim22/metacentrum-notebooks"><svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>Notebook source</a></div>
+</div></header>
+<section class="sc-intro"><div class="sc-wrap">
+<div><p class="sc-kicker">Run it yourself · jupyter.e-infra.cz</p><h1>e-INFRA CZ Notebooks</h1>
+<p class="sc-lead">Use the default CPU environment for Python and R. No MATLAB in the evaluated profile.</p></div>
+<div class="sc-notice"><svg class="sc-i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><div><strong>First time?</strong> Try notebook 00 with Python.
+No service keys or GPU needed. <a href="#before">Check requirements for 00–08</a>.</div></div>
+</div></section>
+<main class="sc-wrap">
+<h2 class="sc-h2">Where will you run JupyterLab?</h2>
+<nav class="routes" aria-label="Platform"><a href="setup.html"><span class="route-name">MetaCentrum OnDemand<svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><small>ondemand.metacentrum.cz</small></a><a href="setup-cloud.html"><span class="route-name">Cloud JupyterHub<svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><small>hub.cloud.e-infra.cz</small></a><a href="setup-notebooks.html" aria-current="true"><span class="route-name">e-INFRA CZ Notebooks<svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><small>jupyter.e-infra.cz</small></a><a href="setup-local.html"><span class="route-name">My computer<svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><small>Local JupyterLab · Python or Docker</small></a></nav>
+<div class="shortcut" data-page="setup-notebooks.html" hidden>
+<label for="notebook">I want to run</label>
+<select id="notebook"><option value="">All notebooks</option><option value="00">00 · Environment check</option><option value="01">01 · S3 storage</option><option value="02">02 · Invenio repository</option><option value="03">03 · OpenStack</option><option value="04">04 · AI chat API</option><option value="05">05 · GPU and local model</option><option value="06">06 · R demo</option><option value="07">07 · MATLAB demo</option><option value="08">08 · Jupyter AI</option></select>
+<p id="recommendation" aria-live="polite"></p>
+</div>
+<div class="tut">
+<nav class="toc" aria-label="Steps"><h2 class="sc-h2">Steps</h2><ol><li><a href="#start"><span class="n">1</span>Start your session</a></li><li><a href="#before"><span class="n">2</span>Choose a notebook</a></li><li><a href="#clone"><span class="n">3</span>Get the notebooks</a></li><li><a href="#install"><span class="n">4</span>Set up Python</a></li><li><a href="#credentials"><span class="n">5</span>Add service keys if needed</a></li><li><a href="#kernels"><span class="n">6</span>Choose the kernel</a></li><li><a href="#run"><span class="n">7</span>Run and check the result</a></li><li><a href="#later"><span class="n">8</span>Next session</a></li><li class="alt"><a href="#binder"><span class="n">or</span>Guided setup on BinderHub</a></li></ol></nav>
+<div class="steps"><section class="step" id="start"><h2><span class="badge-n">1</span>Start your session</h2>
+<p>Use your e-INFRA CZ account to
+<a href="https://signup.e-infra.cz/registrar/?vo=e-infra.cz&amp;group=projects%3Aeinfra-notebooks">join the Notebooks group</a>
+if you have not already joined. Open <a href="https://jupyter.e-infra.cz/">jupyter.e-infra.cz</a>
+and choose <strong>CESiD login</strong>.</p>
+<p>Start <strong>Default environment</strong>. The profile seen in December 2026 had 2 cores, 4 GB RAM and no GPU.
+Install only what you need. For a MATLAB session, use the
+<a href="setup-cloud.html#start">separate Cloud JupyterHub</a>.</p><details class="more"><summary>What was checked in December 2026?</summary><div class="more-body"><p>Python and R runs were reported on this service. The default profile did not provide a GPU or a MATLAB kernel. Check the launcher if the profile has changed.</p></div></details></section><section class="step" id="before"><h2><span class="badge-n">2</span>Choose a notebook</h2>
+<p>Pick one notebook. You can run it independently. The table covers the current
+<a href="https://github.com/OmarIbrahim22/metacentrum-notebooks">metacentrum-notebooks</a> set; the saved outputs on this site may be older.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Notebook</th><th>Kernel</th>
+<th>What it uses</th><th>What you need</th></tr></thead><tbody><tr id="nb-00"><th scope="row">00 · Environment check</th><td>Python</td><td>Base install · python-dotenv</td><td>None</td></tr><tr id="nb-01"><th scope="row">01 · S3 storage</th><td>Python</td><td>boto3 · .[s3]</td><td>S3 endpoint, access and secret keys. Bucket optional.</td></tr><tr id="nb-02"><th scope="row">02 · Invenio repository</th><td>Python</td><td>requests · .[invenio]</td><td>NRP token with draft access</td></tr><tr id="nb-03"><th scope="row">03 · OpenStack</th><td>Python</td><td>openstacksdk · .[openstack]</td><td>Auth URL, application credential ID and secret</td></tr><tr id="nb-04"><th scope="row">04 · AI chat API</th><td>Python</td><td>openai · .[openwebui]</td><td>e-INFRA AI key</td></tr><tr id="nb-05"><th scope="row">05 · GPU and local model</th><td>Python</td><td>PyTorch for GPU math; Ollama and .[openwebui] for chat</td><td>GPU for acceleration; no service key</td></tr><tr id="nb-06"><th scope="row">06 · R demo</th><td>R</td><td>R and IRkernel</td><td>None</td></tr><tr id="nb-07"><th scope="row">07 · MATLAB demo</th><td>MATLAB</td><td>MATLAB kernel and MATLAB</td><td>MATLAB licence</td></tr><tr id="nb-08"><th scope="row">08 · Jupyter AI</th><td>Python</td><td>Jupyter AI 3 · .[jupyterai]</td><td>Same AI key as 04</td></tr></tbody></table></div>
+<p>The Python notebooks share Python 3.11+, <code>mcnb</code> and <code>python-dotenv</code>.
+<code>.[all]</code> adds the clients for 01–04 and the chat client for 05.
+For just one of 01–05, replace <code>.[all]</code> in the install step with its extra from the table. For 00 alone, use <code>.</code> instead.</p></section><section class="step" id="clone"><h2><span class="badge-n">3</span>Get the notebooks</h2>
+<p>In JupyterLab, choose <strong>File → New → Terminal</strong> in your persistent working directory. Download the whole repository once. The Python notebooks use helpers from
+<code>src/</code>, so a single notebook file is not enough.</p>
+<div class="cmd"><pre>git clone https://github.com/OmarIbrahim22/metacentrum-notebooks.git</pre><button class="copy" type="button">Copy</button></div>
+<p>Enter the folder. If you already have this clone, start here.</p>
+<div class="cmd"><pre>cd metacentrum-notebooks</pre><button class="copy" type="button">Copy</button></div>
+<p>Keep this terminal open for the following commands. The folder should contain
+<code>notebooks/</code>, <code>src/</code> and <code>env.example</code>.</p></section><section class="step" id="install"><h2><span class="badge-n">4</span>Set up Python</h2>
+<p>Only running 06 or 07? Skip to <a href="#kernels">kernel selection</a> if that kernel is available.</p>
+<p>Before continuing, check for Python 3.11 or newer.</p>
+<div class="cmd"><pre>python3 --version</pre><button class="copy" type="button">Copy</button></div>
+<p>Keep your packages inside this clone. Use the same terminal for the steps below.
+In a new terminal, return to this folder and repeat the activation line.</p>
+<div class="cmd"><pre>python3 -m venv .venv</pre><button class="copy" type="button">Copy</button></div>
+<p>Activate the environment. If activation fails, stop before installing anything.</p>
+<div class="cmd"><pre>source .venv/bin/activate</pre><button class="copy" type="button">Copy</button></div>
+<p>Update pip inside the environment.</p>
+<div class="cmd"><pre>python -m pip install --upgrade pip</pre><button class="copy" type="button">Copy</button></div>
+<p>Install the service clients and Python kernel. For 08, also open the Jupyter AI step below.</p>
+<div class="cmd"><pre>python -m pip install -e &quot;.[all]&quot; ipykernel</pre><button class="copy" type="button">Copy</button></div>
+
+<details class="more"><summary>Also running 08? Add Jupyter AI</summary><div class="more-body">
+<p>Install the AI commands in this same environment before opening the notebook.</p>
+<div class="cmd"><pre>python -m pip install -e &quot;.[jupyterai]&quot;</pre><button class="copy" type="button">Copy</button></div>
+<p>The <code>%%ai</code> commands run in the kernel. The Jupyternaut sidebar used in 08 needs
+Jupyter AI 3.2 and JupyterLab 4.5+ in the server environment. A separate kernel cannot add it
+to a managed server. Use the <a href="setup-local.html#install">local guide</a> if you need both.</p></div></details>
+<p>Register the kernel as <strong>Python (mcnb)</strong>. This updates the entry named <code>mcnb</code> for your account.</p>
+<div class="cmd"><pre>python -m ipykernel install --user --name mcnb --display-name &quot;Python (mcnb)&quot;</pre><button class="copy" type="button">Copy</button></div></section><section class="step" id="credentials"><h2><span class="badge-n">5</span>Add service keys if needed</h2>
+<p>Skip this step for 00 and 05–07. For 01–04 or 08, make a personal copy of the template in the
+repository folder. This leaves an existing <code>env</code> in place.</p>
+<div class="cmd"><pre>cp -n env.example env</pre><button class="copy" type="button">Copy</button></div>
+<p>Open <code>env</code> in a text editor. Fill in only the service you chose, save and close it.
+Use <code>env</code> without a leading dot so OnDemand can show it. Keep the file private.
+If an old key is still in use, check <code>~/.config/mcnb/env</code>, which takes priority.</p>
+<details class="more"><summary>Where do I get my credentials?</summary><div class="more-body">
+<ul><li><strong>01:</strong> use <a href="https://gatekeeper.du.cesnet.cz/">CESNET Gatekeeper</a> for
+the S3 endpoint, access key and secret key.</li>
+<li><strong>02:</strong> create an API token in the
+<a href="https://datarepo.eosc.cz/">Data Catch-all Repository</a> for <code>NRP_TOKEN</code>.</li>
+<li><strong>03:</strong> open <strong>Identity → Application Credentials</strong> in your
+<a href="https://brno.openstack.cloud.e-infra.cz/">OpenStack dashboard</a>. Save the ID and secret
+when creating the credential. Check the site, auth URL and region in the downloaded configuration.</li>
+<li><strong>04 and 08:</strong> in <a href="https://chat.ai.e-infra.cz/">Chat AI</a>, go to
+<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.
+For the optional sidebar, follow the separate Jupyternaut settings in 08.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
+<p><strong>00–05 and 08:</strong> choose <strong>Python (mcnb)</strong>.
+</p>
+
+<p><strong>06:</strong> select <strong>R</strong> in the default environment.
+<strong>07:</strong> the evaluated profile had no MATLAB kernel. Use the
+<a href="setup-cloud.html#start">Cloud JupyterHub MATLAB profile</a> instead.
+On this CPU profile, 05 can check the hardware but cannot demonstrate GPU acceleration.</p>
+<p>Open <strong>Kernel → Change Kernel</strong> in the notebook to pick the language.
+If a newly registered kernel is missing, reload the JupyterLab tab.</p></section><section class="step" id="run"><h2><span class="badge-n">7</span>Run and check the result</h2>
+<p><strong>Python:</strong> open <code>notebooks/00_environment_check.ipynb</code> and choose
+<strong>Run → Run All Cells</strong>. Check that Python and mcnb pass. A missing GPU is expected
+on a CPU session. <strong>R or MATLAB:</strong> go straight to 06 or 07 and run the first cell to
+check the language version.</p>
+<p>Open your chosen notebook and work down the cells in order.</p>
+<ul><li><strong>01 and 02:</strong> finish Cleanup to remove test objects or the draft.</li>
+<li><strong>03:</strong> leave <code>RUN_VM_DEMO = False</code> for read-only access.</li>
+<li><strong>05:</strong> set <code>INSTALL_TORCH = True</code> only for the optional PyTorch download.
+For local chat, make sure <a href="https://ollama.com/download">Ollama</a> is on PATH or set
+<code>OLLAMA_BIN</code> in <code>env</code>. The notebook starts its own server, downloads a model
+and stops the server in Cleanup. Check the processor reported by Ollama to confirm GPU use.</li>
+<li><strong>08:</strong> run one cell at a time. The error example fails deliberately.
+Continue to the explanation cell.</li></ul></section><section class="step" id="later"><h2><span class="badge-n">8</span>Next session</h2><p>Save a copy of your work before stopping the server. In a new session, check for the
+clone and the <strong>Python (mcnb)</strong> kernel. If they are gone, repeat the
+<a href="#clone">download</a> and <a href="#install">environment setup</a> as needed.</p></section><section class="step alt" id="binder"><h2><span class="badge-n"><svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span>Prefer a guided setup? Use BinderHub</h2>
+<p>BinderHub opens a separate snapshot. Available notebooks and kernels may differ from this guide.
+Sign in with your e-INFRA CZ account and use your own service credentials.</p>
+<div class="note warn"><svg class="sc-i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>BinderHub may not be working properly at the moment.</strong></div></div>
+<p><a class="sc-btn" href="https://binderhub.cloud.e-infra.cz/v2/gh/OmarIbrahim22/metacentrum-notebooks-binder/main?labpath=notebooks/00_environment_check.ipynb"><svg class="sc-i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Open on BinderHub</a></p></section></div>
+</div></main>
+<footer class="sc-wrap">Part of a bachelor thesis on Jupyter notebooks for MetaCentrum / e-INFRA CZ.</footer>
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = 'Copied'; }
+  catch (e) {
+    const range = document.createRange();
+    range.selectNodeContents(b.previousElementSibling);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    b.textContent = 'Copy manually';
+  }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+}));
+
+const picker = document.querySelector('#notebook');
+const shortcut = picker.closest('.shortcut');
+const page = shortcut.dataset.page;
+const hint = document.getElementById('recommendation');
+const custom = ['setup-sif.html', 'setup-cloud-image.html', 'setup-docker.html'].includes(page);
+function recommend() {
+  const n = picker.value;
+  const row = document.getElementById('nb-' + n);
+  document.querySelectorAll('.tbl tr').forEach(r => r.classList.toggle('selected', r === row));
+  document.querySelectorAll('.routes a, .variants a').forEach(link => {
+    const url = new URL(link.href);
+    url.search = n ? '?nb=' + n : '';
+    link.href = url.href;
+  });
+  let text = 'Start with the session settings, then check the requirements for your notebooks.';
+  let target = '#before';
+  let label = 'Requirements';
+  if (row) {
+    text = row.cells[1].textContent + ' · ' + row.cells[2].textContent + '. ';
+    if (n === '07' && page === 'setup-docker.html') {
+      text = 'The Docker image has no MATLAB installation. Use a licensed local installation. ';
+      target = 'setup-local.html?nb=07#kernels';
+      label = 'MATLAB setup';
+    } else if (n === '07' && page === 'setup.html') {
+      text = 'For MATLAB on OnDemand, use a compatible Singularity image and check the toolbox cache. ';
+      target = 'setup-sif.html?nb=07#start';
+      label = 'OnDemand image';
+    } else if (n === '07' && ['setup-notebooks.html', 'setup-cloud-image.html'].includes(page)) {
+      text = 'For a ready-made MATLAB session, use the separate MATLAB image on Cloud JupyterHub. ';
+      target = 'setup-cloud.html?nb=07#start';
+      label = 'MATLAB profile';
+    } else if (page === 'setup-docker.html') {
+      text += 'Mount the clone in Docker, then open work/notebooks. ';
+      target = '#install';
+      label = 'Docker setup';
+    } else if (n === '06' || n === '07') {
+      text += page === 'setup-local.html' ? 'Install JupyterLab first, then register the kernel. ' :
+        'Choose a compatible session, get the notebooks and skip the Python install. ';
+      target = '#kernels';
+      label = 'Kernel setup';
+    } else if (n === '05' && page === 'setup-notebooks.html') {
+      text = 'The default profile is CPU-only. To demonstrate GPU acceleration, request a GPU on OnDemand. ';
+      target = 'setup.html?nb=05#start';
+      label = 'OnDemand setup';
+    } else if (custom) {
+      text += 'Use Python 3. No pip install for the service clients. ';
+      target = '#clone';
+      label = 'Get the notebooks';
+    } else {
+      text += n === '08' ? 'Include the optional Jupyter AI step. ' : 'Use the Python kernel you register below. ';
+      target = '#install';
+      label = 'Python setup';
+    }
+  }
+  const link = document.createElement('a');
+  link.href = target;
+  link.textContent = label;
+  hint.replaceChildren(text, ' ', link);
+}
+picker.value = new URLSearchParams(location.search).get('nb') || location.hash.match(/^#nb-([0-9]{2})$/)?.[1] || '';
+if (picker.selectedIndex < 0) picker.selectedIndex = 0;
+picker.addEventListener('change', recommend);
+recommend();
+shortcut.hidden = false;
+</script>
+</body></html>
