@@ -193,7 +193,7 @@ border:1px solid var(--line2);border-radius:7px}
 </div></header>
 <section class="sc-intro"><div class="sc-wrap">
 <div><p class="sc-kicker">Run it yourself · ondemand.metacentrum.cz</p><h1>MetaCentrum OnDemand · Custom image</h1>
-<p class="sc-lead">Bring a Singularity file. Python, R and Ollama are included. MATLAB runs from shared storage.</p></div>
+<p class="sc-lead">Enter the path of the ready image. Python, R and Ollama are included. MATLAB runs from shared storage.</p></div>
 <div class="sc-notice"><svg class="sc-i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><div><strong>First time?</strong> Try notebook 00 with Python.
 No service keys or GPU needed. <a href="#before">Check requirements for 00–08</a>.</div></div>
 </div></section>
@@ -211,10 +211,11 @@ No service keys or GPU needed. <a href="#before">Check requirements for 00–08<
 <p>Sign in at <a href="https://ondemand.metacentrum.cz/">ondemand.metacentrum.cz</a> with your
 MetaCentrum account. Choose <strong>Interactive Apps → Jupyter</strong>.</p>
 
-<p>Choose <strong>Custom image</strong>. Enter the absolute path of a readable
-<code>.sif</code> file on MetaCentrum storage. The tested build was <code>mcnb-2026-12-13.sif</code>.
-Use your own copy or a shared path provided by the maintainer. A registry name does not work here.
-If you do not have the file, use the <a href="setup.html#start">standard environment</a> or build your own.</p>
+<p>Under <strong>Jupyter Image</strong> choose <strong>custom image</strong>. Enter this path in the field
+<strong>Full path of custom singularity image with Jupyter notebook</strong>:</p>
+<div class="cmd"><pre>/storage/brno2/home/omar-ibrahim/mcnb.sif</pre><button class="copy" type="button">Copy</button></div>
+<p>The image has Python, R, the MATLAB kernel and Ollama. A registry name does not work in this field.
+If the job cannot open the file, use the <a href="setup.html#start">standard environment</a> or build your own copy.</p>
 <details class="more"><summary>Build your own .sif on Linux</summary><div class="more-body">
 <p>On a Linux x86-64 computer with Docker and Apptainer, build the current checkout and convert it.
 This follows the build method used for the December image. A fresh build may contain newer packages.</p>
@@ -265,8 +266,7 @@ the S3 endpoint, access key and secret key.</li>
 <a href="https://brno.openstack.cloud.e-infra.cz/">OpenStack dashboard</a>. Save the ID and secret
 when creating the credential. Check the site, auth URL and region in the downloaded configuration.</li>
 <li><strong>04 and 08:</strong> in <a href="https://chat.ai.e-infra.cz/">Chat AI</a>, go to
-<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.
-For the optional sidebar, follow the separate Jupyternaut settings in 08.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
+<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
 <p><strong>00–05 and 08:</strong> choose <strong>Python 3</strong>.
 Use the image’s kernel even if Jupyter suggests an old mcnb kernel.</p>
 
@@ -298,7 +298,8 @@ check the language version.</p>
 <ul><li><strong>01 and 02:</strong> finish Cleanup to remove test objects or the draft.</li>
 <li><strong>03:</strong> leave <code>RUN_VM_DEMO = False</code> for read-only access.</li>
 <li><strong>05:</strong> set <code>INSTALL_TORCH = True</code> only for the optional PyTorch download.
-For local chat, make sure <a href="https://ollama.com/download">Ollama</a> is on PATH or set
+Local chat needs <a href="https://ollama.com/download">Ollama</a>. The project image includes it.
+Otherwise set <code>INSTALL_OLLAMA = True</code> on Linux x86-64, put Ollama on PATH or set
 <code>OLLAMA_BIN</code> in <code>env</code>. The notebook starts its own server, downloads a model
 and stops the server in Cleanup. Check the processor reported by Ollama to confirm GPU use.</li>
 <li><strong>08:</strong> run one cell at a time. The error example fails deliberately.

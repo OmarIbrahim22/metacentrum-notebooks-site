@@ -244,10 +244,7 @@ In a new terminal, return to this folder and repeat the activation line.</p>
 
 <details class="more"><summary>Also running 08? Add Jupyter AI</summary><div class="more-body">
 <p>Install the AI commands in this same environment before opening the notebook.</p>
-<div class="cmd"><pre>python -m pip install -e &quot;.[jupyterai]&quot;</pre><button class="copy" type="button">Copy</button></div>
-<p>The <code>%%ai</code> commands run in the kernel. The Jupyternaut sidebar used in 08 needs
-Jupyter AI 3.2 and JupyterLab 4.5+ in the server environment. A separate kernel cannot add it
-to a managed server. Use the <a href="setup-local.html#install">local guide</a> if you need both.</p></div></details>
+<div class="cmd"><pre>python -m pip install -e &quot;.[jupyterai]&quot;</pre><button class="copy" type="button">Copy</button></div></div></details>
 <p>Register the kernel as <strong>Python (mcnb)</strong>. This updates the entry named <code>mcnb</code> for your account.</p>
 <div class="cmd"><pre>python -m ipykernel install --user --name mcnb --display-name &quot;Python (mcnb)&quot;</pre><button class="copy" type="button">Copy</button></div></section><section class="step" id="credentials"><h2><span class="badge-n">5</span>Add service keys if needed</h2>
 <p>Skip this step for 00 and 05–07. For 01–04 or 08, make a personal copy of the template in the
@@ -265,8 +262,7 @@ the S3 endpoint, access key and secret key.</li>
 <a href="https://brno.openstack.cloud.e-infra.cz/">OpenStack dashboard</a>. Save the ID and secret
 when creating the credential. Check the site, auth URL and region in the downloaded configuration.</li>
 <li><strong>04 and 08:</strong> in <a href="https://chat.ai.e-infra.cz/">Chat AI</a>, go to
-<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.
-For the optional sidebar, follow the separate Jupyternaut settings in 08.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
+<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
 <p><strong>00–05 and 08:</strong> choose <strong>Python (mcnb)</strong>.
 </p>
 
@@ -284,7 +280,8 @@ check the language version.</p>
 <ul><li><strong>01 and 02:</strong> finish Cleanup to remove test objects or the draft.</li>
 <li><strong>03:</strong> leave <code>RUN_VM_DEMO = False</code> for read-only access.</li>
 <li><strong>05:</strong> set <code>INSTALL_TORCH = True</code> only for the optional PyTorch download.
-For local chat, make sure <a href="https://ollama.com/download">Ollama</a> is on PATH or set
+Local chat needs <a href="https://ollama.com/download">Ollama</a>. The project image includes it.
+Otherwise set <code>INSTALL_OLLAMA = True</code> on Linux x86-64, put Ollama on PATH or set
 <code>OLLAMA_BIN</code> in <code>env</code>. The notebook starts its own server, downloads a model
 and stops the server in Cleanup. Check the processor reported by Ollama to confirm GPU use.</li>
 <li><strong>08:</strong> run one cell at a time. The error example fails deliberately.

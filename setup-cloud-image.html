@@ -211,7 +211,7 @@ No service keys or GPU needed. <a href="#before">Check requirements for 00–08<
 <p>Sign in at <a href="https://hub.cloud.e-infra.cz/">hub.cloud.e-infra.cz</a> with your e-INFRA account.</p>
 
 <p>Choose <strong>Custom Image</strong>. Paste this registry name into the image field:</p>
-<div class="cmd"><pre>ghcr.io/omaribrahim22/mcnb-sandbox:main</pre><button class="copy" type="button">Copy</button></div>
+<div class="cmd"><pre>ghcr.io/omaribrahim22/metacentrum-notebooks:main</pre><button class="copy" type="button">Copy</button></div>
 <p>For a first CPU session, choose 4 cores, leave SSH off and use a new persistent home or reuse your
 existing one. Leave the MetaCentrum and S3 mounts empty. Notebook 01 uses the S3 API directly.</p>
 <p>This image provides Python, R and Ollama. For 07, start a separate
@@ -249,8 +249,7 @@ the S3 endpoint, access key and secret key.</li>
 <a href="https://brno.openstack.cloud.e-infra.cz/">OpenStack dashboard</a>. Save the ID and secret
 when creating the credential. Check the site, auth URL and region in the downloaded configuration.</li>
 <li><strong>04 and 08:</strong> in <a href="https://chat.ai.e-infra.cz/">Chat AI</a>, go to
-<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.
-For the optional sidebar, follow the separate Jupyternaut settings in 08.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
+<strong>Settings → Account → API keys</strong>. Copy the key to <code>EINFRA_AI_TOKEN</code>.</li></ul></div></details></section><section class="step" id="kernels"><h2><span class="badge-n">6</span>Choose the kernel</h2>
 <p><strong>00–05 and 08:</strong> choose <strong>Python 3</strong>.
 Use the image’s kernel even if Jupyter suggests an old mcnb kernel.</p>
 
@@ -268,7 +267,8 @@ check the language version.</p>
 <ul><li><strong>01 and 02:</strong> finish Cleanup to remove test objects or the draft.</li>
 <li><strong>03:</strong> leave <code>RUN_VM_DEMO = False</code> for read-only access.</li>
 <li><strong>05:</strong> set <code>INSTALL_TORCH = True</code> only for the optional PyTorch download.
-For local chat, make sure <a href="https://ollama.com/download">Ollama</a> is on PATH or set
+Local chat needs <a href="https://ollama.com/download">Ollama</a>. The project image includes it.
+Otherwise set <code>INSTALL_OLLAMA = True</code> on Linux x86-64, put Ollama on PATH or set
 <code>OLLAMA_BIN</code> in <code>env</code>. The notebook starts its own server, downloads a model
 and stops the server in Cleanup. Check the processor reported by Ollama to confirm GPU use.</li>
 <li><strong>08:</strong> run one cell at a time. The error example fails deliberately.
